@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Executive Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #243247;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .ticket {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #102b5010;
+        }
+
+        .ticket h3 {
+            color: #173e6c;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            line-height: 1.8;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 13px 0 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd5e1;
+            border-radius: 7px;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        button {
+            background: #174a80;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #102b50;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            color: #64748b;
+        }
+
+        .flash {
+            background: #e5f1ff;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>IT Support Portal</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+    <h2>Support Executive Dashboard</h2>
+    <p class="subtitle">Review tickets and provide resolution updates.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if tickets %}
+        {% for ticket in tickets %}
+        <section class="ticket">
+
+            <h3>Ticket #TKT-{{ 1000 + ticket.id }}</h3>
+
+            <div class="details">
+                <strong>Employee:</strong> {{ ticket.employee_name }}<br>
+                <strong>Email:</strong> {{ ticket.email }}<br>
+                <strong>Category:</strong> {{ ticket.category }}<br>
+                <strong>Priority:</strong> {{ ticket.priority }}<br>
+                <strong>Description:</strong> {{ ticket.description }}<br>
+                <strong>Current Status:</strong> {{ ticket.status }}<br>
+                <strong>Verification:</strong>
+                {{ ticket.verification_status or 'Pending' }}<br>
+
+                {% if ticket.resolution_note %}
+                    <strong>Resolution Note:</strong>
+                    {{ ticket.resolution_note }}<br>
+                    <strong>Resolved By:</strong>
+                    {{ ticket.resolved_by or 'Not specified' }}<br>
+                {% endif %}
+
+                {% if ticket.user_feedback %}
+                    <strong>User Feedback:</strong>
+                    {{ ticket.user_feedback }}
+                {% endif %}
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                <label>Update Ticket Status</label>
+                <select name="status" required>
+                    <option value="Open"
+                        {% if ticket.status == 'Open' %}selected{% endif %}>
+                        Open
+                    </option>
+
+                    <option value="In Progress"
+                        {% if ticket.status == 'In Progress' %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if ticket.status == 'Resolved' %}selected{% endif %}>
+                        Resolved
+                    </option>
+                </select>
+
+                <label>Resolution Explanation</label>
+                <textarea name="resolution_note"
+                          placeholder="Explain what was done to resolve the issue...">{{ ticket.resolution_note or '' }}</textarea>
+
+                <label>Resolved By</label>
+                <input type="text"
+                       name="resolved_by"
+                       placeholder="Support executive name"
+                       value="{{ ticket.resolved_by or '' }}">
+
+                <button type="submit">Save Update</button>
+            </form>
+
+        </section>
+        {% endfor %}
+    {% else %}
+        <div class="empty">No support tickets have been submitted yet.</div>
+    {% endif %}
+</main>
+
+</body>
+</html>
+

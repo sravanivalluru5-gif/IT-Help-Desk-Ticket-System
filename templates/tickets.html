@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>All Tickets | IT Help Desk</title>
+
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background: #f3f6fb;
+			margin: 0;
+			color: #1e293b;
+		}
+
+		header {
+			background: #142d4e;
+			color: white;
+			padding: 20px 35px;
+		}
+
+		.container {
+			max-width: 1100px;
+			margin: 40px auto;
+			padding: 25px;
+			background: white;
+			border-radius: 10px;
+			overflow-x: auto;
+		}
+
+		h1 {
+			color: #142d4e;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 20px;
+		}
+
+		th, td {
+			padding: 12px;
+			border-bottom: 1px solid #e2e8f0;
+			text-align: left;
+		}
+
+		th {
+			background: #142d4e;
+			color: white;
+		}
+
+		a {
+			color: #2563eb;
+			text-decoration: none;
+		}
+	</style>
+</head>
+
+<body>
+
+<header>
+	<h2>IT Help Desk Portal</h2>
+</header>
+
+<div class="container">
+
+	<h1>All Support Tickets</h1>
+
+	<table>
+		<tr>
+			<th>Ticket ID</th>
+			<th>Employee</th>
+			<th>Category</th>
+			<th>Priority</th>
+			<th>Status</th>
+		</tr>
+
+		{% for ticket in tickets %}
+		<tr>
+			<td>TKT-{{ 1000 + ticket.id }}</td>
+			<td>{{ ticket.employee_name }}</td>
+			<td>{{ ticket.category }}</td>
+			<td>{{ ticket.priority }}</td>
+			<td>{{ ticket.status }}</td>
+		</tr>
+		{% else %}
+		<tr>
+			<td colspan="5">No tickets found.</td>
+		</tr>
+		{% endfor %}
+
+	</table>
+
+	<p><a href="/">Back to Home</a></p>
+
+</div>
+
+</body>
+</html>

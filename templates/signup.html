@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Create Account | IT Help Desk</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			background: #f3f6fb;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
+
+		.signup-container {
+			width: 100%;
+			max-width: 430px;
+			background: white;
+			padding: 38px;
+			border-radius: 14px;
+			box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+		}
+
+		h1 {
+			color: #142d4e;
+			text-align: center;
+			margin-bottom: 10px;
+		}
+
+		.subtitle {
+			text-align: center;
+			color: #64748b;
+			margin-bottom: 28px;
+		}
+
+		label {
+			display: block;
+			margin: 17px 0 8px;
+			font-weight: bold;
+			color: #334155;
+		}
+
+		input {
+			width: 100%;
+			padding: 13px;
+			border: 1px solid #cbd5e1;
+			border-radius: 7px;
+			font-size: 14px;
+		}
+
+		input:focus {
+			outline: none;
+			border-color: #2563eb;
+		}
+
+		button {
+			width: 100%;
+			padding: 14px;
+			margin-top: 25px;
+			background: #142d4e;
+			color: white;
+			border: none;
+			border-radius: 7px;
+			font-size: 16px;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #2563eb;
+		}
+
+		.message {
+			background: #fee2e2;
+			color: #991b1b;
+			padding: 10px;
+			border-radius: 6px;
+			margin-bottom: 12px;
+		}
+
+		.footer {
+			text-align: center;
+			margin-top: 22px;
+			color: #64748b;
+		}
+
+		a {
+			color: #2563eb;
+			text-decoration: none;
+			font-weight: bold;
+		}
+	</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+	<h1>Create Account</h1>
+
+	<p class="subtitle">
+		Join the IT Help Desk Support Portal
+	</p>
+
+	{% with messages = get_flashed_messages() %}
+		{% for message in messages %}
+			<div class="message">{{ message }}</div>
+		{% endfor %}
+	{% endwith %}
+
+	<form method="POST" action="{{ url_for('signup') }}">
+
+		<label>Full Name</label>
+		<input
+			type="text"
+			name="name"
+			placeholder="Enter your full name"
+			required
+		>
+
+		<label>Email Address</label>
+		<input
+			type="email"
+			name="email"
+			placeholder="Enter your email"
+			required
+		>
+
+		<label>Password</label>
+		<input
+			type="password"
+			name="password"
+			placeholder="Create a password"
+			minlength="8"
+			required
+		>
+
+		<button type="submit">Create Account</button>
+
+	</form>
+
+	<div class="footer">
+		Already have an account?
+		<a href="{{ url_for('signin') }}">Sign In</a>
+	</div>
+
+</div>
+
+</body>
+</html>

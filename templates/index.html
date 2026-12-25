@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>IT Help Desk | Support Portal</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+			background: #f3f6fb;
+			color: #1e293b;
+		}
+
+		header {
+			background: #142d4e;
+			padding: 20px 7%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.logo {
+			color: white;
+			font-size: 23px;
+			font-weight: bold;
+		}
+
+		nav {
+			display: flex;
+			gap: 15px;
+		}
+
+		nav a {
+			color: white;
+			text-decoration: none;
+			padding: 11px 19px;
+			border-radius: 6px;
+			font-size: 14px;
+		}
+
+		.signup {
+			background: #2563eb;
+		}
+
+		.signin {
+			border: 1px solid white;
+		}
+
+		.hero {
+			min-height: 570px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 60px 20px;
+		}
+
+		.hero-content {
+			max-width: 750px;
+		}
+
+		.hero h1 {
+			color: #142d4e;
+			font-size: 45px;
+			line-height: 1.25;
+			margin-bottom: 22px;
+		}
+
+		.hero p {
+			color: #64748b;
+			font-size: 18px;
+			line-height: 1.8;
+			margin-bottom: 30px;
+		}
+
+		.main-button {
+			display: inline-block;
+			background: #2563eb;
+			color: white;
+			padding: 15px 28px;
+			text-decoration: none;
+			border-radius: 7px;
+			font-weight: bold;
+		}
+
+		.features {
+			background: white;
+			padding: 65px 7%;
+			text-align: center;
+		}
+
+		.features h2 {
+			color: #142d4e;
+			margin-bottom: 35px;
+			font-size: 30px;
+		}
+
+		.feature-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 22px;
+		}
+
+		.feature-card {
+			background: #f3f6fb;
+			padding: 30px 20px;
+			border-radius: 10px;
+		}
+
+		.feature-card h3 {
+			color: #142d4e;
+			margin-bottom: 12px;
+		}
+
+		.feature-card p {
+			color: #64748b;
+			line-height: 1.6;
+		}
+
+		footer {
+			background: #142d4e;
+			color: white;
+			text-align: center;
+			padding: 22px;
+		}
+
+		@media (max-width: 600px) {
+			header {
+				flex-direction: column;
+				gap: 18px;
+			}
+
+			.hero h1 {
+				font-size: 32px;
+			}
+
+			.hero p {
+				font-size: 16px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+<header>
+
+	<div class="logo">IT Help Desk</div>
+
+	<nav>
+		<a href="{{ url_for('signin') }}" class="signin">Sign In</a>
+		<a href="{{ url_for('signup') }}" class="signup">Sign Up</a>
+	</nav>
+
+</header>
+
+<section class="hero">
+
+	<div class="hero-content">
+
+		<h1>IT Support Made Simple</h1>
+
+		<p>
+			Welcome to your IT Help Desk Support Portal.
+			Submit technical issues, manage support requests
+			and track ticket progress from one convenient place.
+		</p>
+
+		<a href="{{ url_for('signup') }}" class="main-button">
+			Get Started
+		</a>
+
+	</div>
+
+</section>
+
+<section class="features">
+
+	<h2>Our Support Features</h2>
+
+	<div class="feature-grid">
+
+		<div class="feature-card">
+			<h3>Create Tickets</h3>
+			<p>
+				Report hardware, software, network
+				and other technical issues.
+			</p>
+		</div>
+
+		<div class="feature-card">
+			<h3>Track Requests</h3>
+			<p>
+				View your submitted tickets
+				and monitor their current status.
+			</p>
+		</div>
+
+		<div class="feature-card">
+			<h3>Easy Management</h3>
+			<p>
+				Manage your support requests
+				through a simple dashboard.
+			</p>
+		</div>
+
+	</div>
+
+</section>
+
+<footer>
+	<p>© 2026 IT Help Desk Support Portal | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
